@@ -1,6 +1,6 @@
 import numpy as np
-from vision import BaseLineDetector
-from pid import PIDController
+from src.control.vision import BaseLineDetector
+from src.control.pid import PIDController
 
 class LineFollowerController:
     def __init__(self, detector: BaseLineDetector, pid: PIDController, base_speed: float) -> None:

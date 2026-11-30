@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from motor import BaseMotor
+from src.hardware.motor import BaseMotor
 
 
 class BaseMotorController(ABC):

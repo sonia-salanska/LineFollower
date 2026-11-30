@@ -2,10 +2,10 @@ from abc import ABC, abstractmethod
 import numpy as np
 
 from src.utils.config import RobotConfig
-from motor import Motor
-from motor_controller import BaseMotorController, MotorController
-from camera_adapter import BaseCameraAdapter, PiCamera2Adapter
-from button_led import BaseButtonLed, GroveButtonLed
+from src.hardware.motor import Motor
+from src.hardware.motor_controller import BaseMotorController, MotorController
+from src.hardware.camera_adapter import BaseCameraAdapter, PiCamera2Adapter
+from src.hardware.button_led import BaseButtonLed, GroveButtonLed
 
 
 class BaseRobot(ABC):
