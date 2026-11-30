@@ -14,7 +14,7 @@ class StateMachine:
 
     @property
     def current_state(self) -> RobotState:
-        return self._current_state
+        return self.current_state
 
     @current_state.setter
     def current_state(self, new_state: RobotState) -> None:
