@@ -10,7 +10,7 @@ class BaseLineDetector(ABC):
 
 class NumPyLineDetector(BaseLineDetector):
     def __init__(self, threshold_value: int = 100) -> None:
-        self._threshold_value = threshold_value
+        self.threshold_value = threshold_value
 
     @property
     def threshold_value(self) -> int:
