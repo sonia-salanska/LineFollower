@@ -1,0 +1,30 @@
+{
+  "hardware": {
+    "button_pin": 16,
+    "motors": {
+      "in1_left": 17,
+      "in2_left": 27,
+      "pwm_left": 22,
+      "in1_right": 23,
+      "in2_right": 24,
+      "pwm_right": 25,
+      "pwm_frequency": 1000,
+      "max_speed": 100.0,
+      "min_speed": -100.0
+    },
+    "camera_width": 320,
+    "camera_height": 240
+  },
+  "control": {
+    "base_speed": 40.0,
+    "default_kp": 0.6,
+    "default_ki": 0.0,
+    "default_kd": 0.15,
+    "pid_min_out": -40.0,
+    "pid_max_out": 40.0,
+    "pid_integral_limit": 40.0,
+    "threshold_value": 100,
+    "loop_interval": 0.01,
+    "line_loss_timeout": 0.3
+  }
+}
