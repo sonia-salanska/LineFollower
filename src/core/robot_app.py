@@ -1,5 +1,5 @@
 import time
-from LineFollower.src.utils.config import RobotConfig
+from src.utils.config import RobotConfig
 from src.hardware.robot import BaseRobot
 from src.core.state_machine import StateMachine, RobotState
 from src.control.robot_controller import LineFollowerController
@@ -41,17 +41,19 @@ class RobotApplication:
         try:
             while True:
                 loop_start = time.time()
+                dt = loop_start - last_time
+                last_time = loop_start
 
                 if self._state_machine.current_state not in (RobotState.RUNNING, RobotState.LINE_LOST):
                     time.sleep(0.05)
                     continue
 
                 frame = self._robot.get_frame()
-                speeds = self._controller.compute_motor_speeds(frame)
+                speeds = self._controller.compute_motor_speeds(frame, dt)
 
                 if speeds is not None:
                     self._state_machine.current_state = RobotState.RUNNING
-                    self._line_lost_timestamp = time.time()
+                    self._line_lost_timestamp = 0.0
 
                     left_speed, right_speed = speeds
                     self._robot.drive(left_speed, right_speed)
@@ -62,14 +64,10 @@ class RobotApplication:
                         if self._line_lost_timestamp == 0.0:
                             self._line_lost_timestamp = current_time
 
-                        if (current_time - self._line_lost_timestamp) > self._config.line_loss_time
+                        if (current_time - self._line_lost_timestamp) > self._config.line_loss_timeout:
                             self._state_machine.current_state = RobotState.LINE_LOST
                             self._controller.reset_pid()
                             self._robot.motors.stop()
-                        else:
-                            pass
-                    else:
-                        pass
 
                 elapsed = time.time() - loop_start
                 sleep_time = self._config.loop_interval - elapsed

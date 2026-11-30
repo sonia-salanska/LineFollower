@@ -8,13 +8,13 @@ class LineFollowerController:
         self._pid = pid
         self._base_speed = base_speed
 
-    def compute_motor_speeds(self, frame:np.ndarray | None) -> tuple[float, float] | None:
+    def compute_motor_speeds(self, frame:np.ndarray | None, dt: float) -> tuple[float, float] | None:
         error = self._detector.compute_line_error(frame)
 
         if error is None:
             return None
 
-        correction = self._pid.compute(error)
+        correction = self._pid.compute(error, dt)
         left_speed = self._base_speed + correction
         right_speed = self._base_speed - correction
 
