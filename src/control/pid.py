@@ -8,9 +8,9 @@ class PIDController:
         max_out: float = 50.0,
         integral_limit: float = 40.0
     ) -> None:
-        self._kp = kp
-        self._ki = ki
-        self._kd = kd
+        self.kp = kp
+        self.ki = ki
+        self.kd = kd
         self._min_out = min_out
         self._max_out = max_out
         self._integral_limit = integral_limit
@@ -48,11 +48,14 @@ class PIDController:
             raise ValueError("Derivative gain Kd cannot be negative.")
         self._kd = value
 
-    def compute(self, error: float) -> float:
-        self.integral += error
-        self.integral = max(-self._integral_limit, min(self._integral, self._integral_limit))
+    def compute(self, error: float, dt: float) -> float:
+        if dt <= 0:
+            dt = 1e-6
 
-        derivative = error - self._last_error
+        self._integral += error * dt
+        self._integral = max(-self._integral_limit, min(self._integral, self._integral_limit))
+
+        derivative = (error - self._last_error) / dt
 
         correction = (self._kp * error) + (self.ki * self._integral) + (self._kd * derivative)
 
