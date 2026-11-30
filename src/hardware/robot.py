@@ -56,7 +56,7 @@ class LineFollower(BaseRobot):
             width=config.hardware.camera_width,
             height=config.hardware.camera_height
         )
-        self._button: BaseButtonLed = GroveButtonLed(pin=config.button_pin)
+        self._button: BaseButtonLed = GroveButtonLed(pin=config.hardware.button_pin)
 
     @property
     def motors(self) -> BaseMotorController:
