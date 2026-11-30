@@ -1,4 +1,7 @@
-from LineFollower.src.utils.config import RobotConfig
+#!/usr/bin/env python
+
+
+from src.utils.config import RobotConfig
 from src.hardware.robot import LineFollower
 from src.control.vision import NumPyLineDetector
 from src.control.pid import PIDController
