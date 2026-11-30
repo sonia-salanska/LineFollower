@@ -32,7 +32,7 @@ class BaseCameraAdapter(ABC):
         pass
 
 
-class PiCamera2Adapter(BaseCameraAdpater):
+class PiCamera2Adapter(BaseCameraAdapter):
     def __init__(self, width: int = 320, height: int = 240) -> None:
         self._width: int = width
         self._height: int = height
