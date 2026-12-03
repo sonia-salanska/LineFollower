@@ -17,7 +17,7 @@ class BaseMotor(ABC):
         pass
 
     @abstractmethod
-    def cleanup(self) -> None:
+    def release(self) -> None:
         pass
 
 
@@ -40,7 +40,7 @@ class Motor(BaseMotor):
 
         GPIO.setmode(GPIO.BCM)
         GPIO.setwarnings(False)
-        
+
         GPIO.setup(self._in1, GPIO.OUT)
         GPIO.setup(self._in2, GPIO.OUT)
         GPIO.setup(self._pwm_pin, GPIO.OUT)
