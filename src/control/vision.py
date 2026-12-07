@@ -1,5 +1,4 @@
 from abc import ABC, abstractmethod
-from picamera2 import Picamera2
 import numpy as np
 
 
@@ -36,6 +35,9 @@ class NumPyLineDetector(BaseLineDetector):
             column_indices = np.arange(frame_width)
             line_center_x = np.sum(column_indices * column_pixel_sums) / total_black_pixels
             screen_center_x = frame_width / 2.0
-            return float(line_center_x - screen_center_x)
+
+            raw_error = float(line_center_x - screen_center_x)
+            normalized_error = raw_error / screen_center_x
+            return float(normalized_error)
         return None
 
