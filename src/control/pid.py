@@ -4,9 +4,9 @@ class PIDController:
         kp: float,
         ki: float,
         kd: float,
-        min_out: float = -50.0,
-        max_out: float = 50.0,
-        integral_limit: float = 40.0
+        min_out: float = -25.0,
+        max_out: float = 25.0,
+        integral_limit: float = 20.0
     ) -> None:
         self.kp = kp
         self.ki = ki
@@ -57,7 +57,7 @@ class PIDController:
 
         derivative = (error - self._last_error) / dt
 
-        correction = (self._kp * error) + (self.ki * self._integral) + (self._kd * derivative)
+        correction = (self._kp * error) + (self._ki * self._integral) + (self._kd * derivative)
 
         self._last_error = error
 
