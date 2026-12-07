@@ -10,11 +10,11 @@ class RobotState(Enum):
 
 class StateMachine:
     def __init__(self, initial_state: RobotState = RobotState.IDLE) -> None:
-        self._current_state: RobotState = initial_state
+        self.current_state: RobotState = initial_state
 
     @property
     def current_state(self) -> RobotState:
-        return self.current_state
+        return self._current_state
 
     @current_state.setter
     def current_state(self, new_state: RobotState) -> None:
