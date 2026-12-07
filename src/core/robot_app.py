@@ -38,6 +38,8 @@ class RobotApplication:
         self._state_machine.current_state = RobotState.IDLE
 
     def run(self) -> None:
+        last_time = time.time()
+
         try:
             while True:
                 loop_start = time.time()
@@ -64,13 +66,13 @@ class RobotApplication:
                         if self._line_lost_timestamp == 0.0:
                             self._line_lost_timestamp = current_time
 
-                        if (current_time - self._line_lost_timestamp) > self._config.line_loss_timeout:
+                        if (current_time - self._line_lost_timestamp) > self._config.control.line_loss_timeout:
                             self._state_machine.current_state = RobotState.LINE_LOST
                             self._controller.reset_pid()
                             self._robot.motors.stop()
 
                 elapsed = time.time() - loop_start
-                sleep_time = self._config.loop_interval - elapsed
+                sleep_time = self._config.control.loop_interval - elapsed
                 if sleep_time > 0:
                     time.sleep(sleep_time)
         except KeyboardInterrupt:
