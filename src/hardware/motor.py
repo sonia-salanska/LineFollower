@@ -77,3 +77,5 @@ class Motor(BaseMotor):
     def release(self) -> None:
         self.stop()
         self._pwm.stop()
+        
+        GPIO.cleanup([self._in1, self._in2, self._pwm_pin])
