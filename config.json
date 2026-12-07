@@ -17,12 +17,12 @@
   },
   "control": {
     "base_speed": 40.0,
-    "default_kp": 0.6,
+    "default_kp": 25.0,
     "default_ki": 0.0,
-    "default_kd": 0.15,
-    "pid_min_out": -40.0,
-    "pid_max_out": 40.0,
-    "pid_integral_limit": 40.0,
+    "default_kd": 5.0,
+    "pid_min_out": -35.0,
+    "pid_max_out": 35.0,
+    "pid_integral_limit": 20.0,
     "threshold_value": 100,
     "loop_interval": 0.01,
     "line_loss_timeout": 0.3
