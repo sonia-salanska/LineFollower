@@ -17,9 +17,9 @@
   },
   "control": {
     "base_speed": 40.0,
-    "default_kp": 25.0,
+    "default_kp": 22.0,
     "default_ki": 0.0,
-    "default_kd": 5.0,
+    "default_kd": 1.2,
     "pid_min_out": -35.0,
     "pid_max_out": 35.0,
     "pid_integral_limit": 20.0,
