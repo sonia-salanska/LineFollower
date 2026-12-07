@@ -51,6 +51,11 @@ class RobotApplication:
                     continue
 
                 frame = self._robot.get_frame()
+                if frame is None:
+                    self._state_machine.current_state = RobotState.ERROR
+                    self._robot.stop()
+                    break
+                
                 speeds = self._controller.compute_motor_speeds(frame, dt)
 
                 if speeds is not None:
