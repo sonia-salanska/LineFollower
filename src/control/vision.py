@@ -27,7 +27,8 @@ class NumPyLineDetector(BaseLineDetector):
 
         frame_height, frame_width, _ = frame.shape
         region_of_interest = frame[int(frame_height * 0.6) : int(frame_height * 0.8), 0:frame_width]
-        grayscale_image = np.mean(region_of_interest[:, :, :3], axis=2)
+        # grayscale_image = np.mean(region_of_interest[:, :, :3], axis=2)
+        grayscale_image = region_of_interest[:, :, 1]
         binary_line_mask = grayscale_image < self._threshold_value
         column_pixel_sums = np.sum(binary_line_mask, axis=0)
         total_black_pixels = np.sum(column_pixel_sums)
