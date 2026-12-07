@@ -70,4 +70,7 @@ class PiCamera2Adapter(BaseCameraAdapter):
         return frame
 
     def release(self) -> None:
-        self._picam2.stop()
+        # self._picam2.stop()
+        if self._is_running:
+            self.stop()
+        self._picam2.close()
